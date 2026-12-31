@@ -44,6 +44,30 @@ input{width:100%;font:300 16px Prompt,sans-serif;padding:12px 14px;border-radius
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style>
+:root{--ink:#111827;--teal:#0f766e;--mint:#f6f7f9;--muted:#6b7280}
+body{background:#fff}
+.hero{background:#fff;border-bottom:1px solid #eef0f3}
+#booking{background:#fafbfc!important;border-block:1px solid #eef0f3}
+.card,.book,.svc{background:#fff;border:1px solid #e8eaee;box-shadow:0 6px 24px #1118270a}
+#heroPic{background:#f6f7f9!important}
+button,.btn,input{border-color:#e2e5ea}
+.primary,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.svc[aria-pressed=true]{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.svc[aria-pressed=true] small{color:var(--muted)}
+.steps span{background:#e8eaee}.steps span.on{background:var(--teal)}
+body>footer,body>footer+*{background:#fff!important;color:var(--muted)!important;border-top:1px solid #eef0f3}
+footer a{color:var(--ink)!important}
+body>div:first-child{background:#f6f7f9!important;color:var(--muted)!important}
+</style>
+<style>
+.svc .pic{display:flex;align-items:center;justify-content:center;flex:none;width:100%;height:180px;overflow:hidden}
+.svc .pic img{width:100%!important;height:180px!important;object-fit:cover;display:block}
+.svc .tx{background:#fff;color:#111827;width:100%}
+.svc .tx small{color:#4b5563!important}
+#heroPic{display:flex!important;align-items:center;justify-content:center}
+#heroPic img{width:100%!important;height:280px!important;object-fit:cover;display:block}
+</style>
 </head>
 <body>
 <div style="background:var(--ink);color:#fff;text-align:center;font-size:12px;padding:6px">ผลงานตัวอย่าง โดย BearcrowdCoding · คลินิกและข้อมูลเป็นเรื่องสมมติ</div>
@@ -59,10 +83,10 @@ input{width:100%;font:300 16px Prompt,sans-serif;padding:12px 14px;border-radius
 <div id="heroPic" style="height:280px;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:90px;overflow:hidden">🩺</div>
 </div></header>
 
-<section><div class="in"><h2>บริการของเรา</h2><p class="muted">แตะบริการเพื่อเริ่มจอง (ราคาสมมติ)</p><div class="cards" id="catalog"></div></div></section>
+<section><div class="in"><h2>บริการของเรา</h2><p class="muted">แตะบริการเพื่อเริ่มจอง (ราคาสมมติ)</p><div class="row" id="cats" style="margin-bottom:16px"></div><div class="cards" id="catalog"></div></div></section>
 <section id="booking" style="background:var(--mint)"><div class="in"><div class="book">
 <h2>จองคิวออนไลน์</h2><div class="steps" id="bar"><span></span><span></span><span></span></div>
-<div id="s0"><b>เลือกบริการและแพทย์</b><div class="row" id="services" style="margin:8px 0"></div><h3>แพทย์</h3><div class="row" id="doctors"></div></div>
+<div id="s0"><b>เลือกบริการและแพทย์</b><div class="row" id="cats2" style="margin:8px 0;padding-bottom:10px;border-bottom:1px solid #cfe3e2"></div><div class="row" id="services" style="margin:8px 0"></div><h3>แพทย์ / ทันตแพทย์</h3><div class="row" id="doctors"></div></div>
 <div id="s1" hidden><b>เลือกวัน</b><div class="days" id="days"></div><h3>เวลา</h3><div class="grid" id="times"></div></div>
 <div id="s2" hidden><b>ข้อมูลผู้จอง</b><input id="name" placeholder="ชื่อเล่น (ใช้ข้อมูลสมมติ)" aria-label="ชื่อเล่น" style="margin-top:8px"><input id="tel" type="tel" inputmode="numeric" placeholder="เบอร์โทร 9-10 หลัก" aria-label="เบอร์โทร">
 <label style="display:flex;gap:8px"><input type="checkbox" id="ok" style="width:auto;margin:0">ยินยอมให้ใช้ข้อมูลเพื่อการนัดหมาย</label><div id="sum"></div></div>
@@ -79,6 +103,11 @@ const LINE_ID=""; // ใส่ LINE OA ของคลินิก เช่น 
 const F="https://commons.wikimedia.org/wiki/Special:FilePath/";
 const $=id=>document.getElementById(id);
 const S=[["ตรวจทั่วไป",300,20,"🩺","Doctor_uses_a_stethoscope_to_examine_a_young_patient.JPEG"],["ฉีดวัคซีน",500,15,"💉","Nurse_administers_a_vaccine.jpg"],["ตรวจความดัน",100,10,"❤️","Nurse_checks_blood_pressure.jpg"],["ติดตามโรคเรื้อรัง",350,20,"📋","Digital_blood_pressure_monitor_strap_on_woman_s_arm.jpg"],["ตรวจสุขภาพประจำปี",1200,45,"🔬","A_typical_examination_room_and_exam_table_in_a_doctor%27s_office._01.jpg"],["ปรึกษาแพทย์",300,30,"💬","Doctor_office_interior_medical_01.jpg"],["ทำแผล",150,15,"🩹"],["เจาะเลือด",250,10,"🧪"],["ใบรับรองแพทย์",200,15,"📝"]];
+S.push(["ขูดหินปูน",900,30,"🦷"],["อุดฟัน",800,30,"🪥"],["ถอนฟัน",700,30,"🦷"],["ฟอกสีฟัน",3500,60,"✨"],["ปรึกษาจัดฟัน",500,30,"😁"]);
+const C={"🩺 ตรวจรักษา":["ตรวจทั่วไป","ติดตามโรคเรื้อรัง","ปรึกษาแพทย์"],"🔬 ตรวจสุขภาพ":["ตรวจความดัน","ตรวจสุขภาพประจำปี","เจาะเลือด","ใบรับรองแพทย์"],"💉 วัคซีนและทำแผล":["ฉีดวัคซีน","ทำแผล"],"🦷 ทันตกรรม":["ขูดหินปูน","อุดฟัน","ถอนฟัน","ฟอกสีฟัน","ปรึกษาจัดฟัน"]};
+let cat=Object.keys(C)[0];
+const docs=()=>cat.includes("ทันตกรรม")?["ท่านใดก็ได้","ทพ. A","ทพญ. B"]:["ท่านใดก็ได้","หมอ A","หมอ B"];
+function setCat(v){cat=v;if(!C[v].includes(service)){service="";time=""}if(!docs().includes(doctor)){doctor=docs()[0];time=""}}
 const slots=["09:00","09:30","10:00","10:30","11:00","13:00","14:00","17:00","18:00"];
 let step=0,service="",doctor="ท่านใดก็ได้",date="",time="",last="";
 let mine=[];try{mine=JSON.parse(localStorage.getItem("clinicDemo"))||[]}catch(e){}
@@ -87,7 +116,7 @@ const local=d=>{const n=new Date(d);n.setMinutes(n.getMinutes()-n.getTimezoneOff
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function photo(box,file,w){if(!file)return;const i=new Image();i.alt="";i.style.cssText="width:100%;height:100%;object-fit:cover";i.onload=()=>box.replaceChildren(i);i.src=F+file+"?width="+w}
 photo($("heroPic"),S[0][4],900);
-const cards=S.map(([n,p,m,ic,f])=>{const b=el("button","","svc");b.type="button";const pic=el("div",ic,"pic"),tx=el("div","","tx");tx.append(el("b",n),el("small",p+" บาท · "+m+" นาที"));b.append(pic,tx);photo(pic,f,500);b.onclick=()=>{service=n;step=0;draw();$("booking").scrollIntoView()};$("catalog").append(b);return b});
+const cards=S.map(([n,p,m,ic,f])=>{const b=el("button","","svc");b.type="button";const pic=el("div",ic,"pic"),tx=el("div","","tx");tx.append(el("b",n),el("small",p+" บาท · "+m+" นาที"));b.append(pic,tx);photo(pic,f,500);b.onclick=()=>{setCat(Object.keys(C).find(k=>C[k].includes(n)));service=n;step=0;draw();$("booking").scrollIntoView()};$("catalog").append(b);return b});
 function chips(id,list,cur,pick,off){$(id).replaceChildren(...list.map(([v,label])=>{const b=el("button",label);b.type="button";b.setAttribute("aria-pressed",v===cur);b.disabled=off?off(v):false;b.onclick=()=>{pick(v);draw()};return b}))}
 const taken=t=>mine.some(a=>a.date===date&&a.time===t&&a.doctor===doctor)||(date===local(Date.now()).slice(0,10)&&t<=local(Date.now()).slice(11,16));
 const valid=()=>[service&&doctor,date&&time&&!taken(time),$("name").value.trim()&&/^0\d{8,9}$/.test($("tel").value.replace(/[- ]/g,""))&&$("ok").checked][step];
@@ -95,9 +124,10 @@ const text=a=>["ขอจองคิว หมีดอยคลินิก","
 const days=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()+i*864e5);return [local(d).slice(0,10),d.toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short"})]});
 date=days[0][0];
 function draw(){
- cards.forEach((c,i)=>c.setAttribute("aria-pressed",S[i][0]===service));
- chips("services",S.map(x=>[x[0],x[0]]),service,v=>service=v);
- chips("doctors",["ท่านใดก็ได้","หมอ A","หมอ B"].map(x=>[x,x]),doctor,v=>{doctor=v;time=""});
+ cards.forEach((c,i)=>{c.setAttribute("aria-pressed",S[i][0]===service);c.hidden=!C[cat].includes(S[i][0])});
+ for(const id of ["cats","cats2"])chips(id,Object.keys(C).map(x=>[x,x]),cat,setCat);
+ chips("services",C[cat].map(x=>[x,x]),service,v=>service=v);
+ chips("doctors",docs().map(x=>[x,x]),doctor,v=>{doctor=v;time=""});
  const sc=$("days").scrollLeft;chips("days",days,date,v=>{date=v;time=""});$("days").scrollLeft=sc;
  chips("times",slots.map(x=>[x,x]),time,v=>time=v,taken);
  ["s0","s1","s2","done"].forEach((id,i)=>$(id).hidden=i!==step);
